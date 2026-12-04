@@ -30,6 +30,33 @@ BolSaathi AI addresses this by providing a conversational assistant that support
 - **Text-to-Speech:** Receive spoken assistant responses using Edge TTS.
 - **Database Management:** Store appointment information using SQLite.
 
+## 🏗️ System Architecture
+
+flowchart TD
+    A[User] --> B[Gradio Interface]
+
+    B --> C[Text Input]
+    B --> D[Voice Input]
+
+    D --> E[Groq Whisper Speech Recognition]
+    E --> F[Recognized Text]
+
+    C --> G[AI Processing]
+    F --> G
+
+    G --> H[Groq LLM - GPT OSS 20B]
+    H --> I[Appointment Assistant Logic]
+
+    I --> J[SQLite Database]
+    J --> K[Save / View / Cancel Appointments]
+
+    I --> L[Text Response]
+    I --> M[Edge TTS]
+    M --> N[Spoken Response]
+
+    L --> B
+    N --> B
+
 ## 🛠️ Technology Stack
 
 | Technology | Purpose |
