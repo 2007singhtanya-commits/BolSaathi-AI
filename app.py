@@ -266,16 +266,41 @@ Return ONLY a valid JSON object in this format:
 }}
 
 INTENT RULES:
+1. "book": The user explicitly wants to create, make, schedule,
+   or book a NEW appointment. Examples:
+   - I want to book an appointment.
+   - Book me a doctor appointment.
+   - Mujhe appointment book karni hai.
+   - Ek appointment book kar do.
 
-1. "book": User wants to make a new appointment.
-2. "cancel": User wants to cancel an existing appointment.
-3. "view": User wants to see their existing appointments.
-4. "services": User asks what services are offered or what they can book.
-5. "general": User is asking an ordinary question or chatting.
-6. "category": User mentions a business category such as
+2. "view": The user explicitly wants to SEE, CHECK, LIST,
+   or KNOW THE STATUS of appointments that have ALREADY been saved.
+   Examples:
+   - Show my appointments.
+   - What appointments have I booked?
+   - Check my existing bookings.
+   - Meri appointments dikhao.
+   - Mera booking status kya hai?
+
+3. "cancel": The user wants to cancel an existing appointment.
+
+4. "services": The user asks what services are offered.
+
+5. "category": The user mentions a business category such as
    Healthcare, Salon and Beauty, Professional Services,
    Automobile, Fitness and Wellness, or Education.
    Put the exact matching category name in "other_request".
+
+6. "general": Ordinary questions, greetings, or conversations.
+
+IMPORTANT INTENT PRIORITY:
+- "Book a new appointment" must never be classified as "view".
+- Words like "my appointment", "appointment", or "booking" alone
+  do NOT mean the user wants to view appointments.
+- If the user says they WANT TO BOOK, choose "book".
+- If the user asks to SHOW or CHECK ALREADY SAVED appointments,
+  choose "view".
+- When the meaning is unclear, choose "general".
 
 BOOKING RULES:
 
