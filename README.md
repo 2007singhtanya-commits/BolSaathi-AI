@@ -123,15 +123,24 @@ python app.py
 
 Open the local Gradio URL displayed in your terminal to use BolSaathi AI.
 
-## 🖼️ Screenshots
 
-Screenshots of the application will be added here.
+## 📸 Screenshots
 
-- Main interface
-- AI text conversation
-- Voice assistant
-- Appointment booking
-- View and cancel appointments
+### 1. Main Dashboard
+![BolSaathi AI Dashboard](Screenshots/01-dashboard.png)
+
+### 2. Text Conversation
+![Text Chat](Screenshots/02-text%20chat.png)
+
+### 3. Appointment Booking Summary
+![Booking Summary](Screenshots/03-booking%20summary.png)
+
+### 4. Appointment Cancellation
+![Cancellation](Screenshots/04-cancellation.png)
+
+### 5. Available Services
+![Services](Screenshots/05-services.png)
+
 
 ## 🎥 Project Demonstration
 
