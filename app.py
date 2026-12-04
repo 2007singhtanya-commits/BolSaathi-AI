@@ -433,9 +433,7 @@ def generate_voice(text, user_message=None, settings=None):
             await communicate.save(filepath)
             return filepath
 
-        print("STARTING AUDIO CREATION")
         audio_file = asyncio.run(create_audio())
-        print("AUDIO FILE CREATED:", audio_file)
         return audio_file
     except Exception as e:
         print("Voice generation error:", e)
@@ -481,7 +479,7 @@ def text_assistant(message, history, booking_state, settings):
         ]
 
     reply = updated_history[-1]["content"]
-    audio_path = None
+    audio_path = generate_voice(reply, message, settings)
 
     return updated_history, updated_history, "", audio_path, booking_state
 
@@ -1149,7 +1147,7 @@ Follow these rules strictly:
                 }
             ],
             temperature=0.2,
-            max_completion_tokens=1000,
+            max_completion_tokens=500,
             reasoning_effort="low"
         )
 
@@ -1746,6 +1744,121 @@ footer {
     transform: translateX(3px);
 }
 
+/* =========================================
+   BOLSAATHI - FULL WIDTH LAYOUT
+   ========================================= */
+
+html,
+body {
+    width: 100% !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: linear-gradient(120deg, #E8DDF5, #DCEBFA) !important;
+}
+
+.gradio-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 24px 3% !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(120deg, #E8DDF5, #DCEBFA) !important;
+}
+
+#dashboard-row {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    gap: 20px !important;
+    align-items: stretch !important;
+}
+
+/* Wider sidebar */
+#sidebar {
+    min-width: 250px !important;
+    padding: 24px 18px !important;
+}
+
+/* Chat panel uses remaining space */
+#center-panel {
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+    padding: 24px !important;
+}
+
+/* =========================================
+   LIGHT CHAT INPUT DESIGN
+   ========================================= */
+
+#chat-composer {
+    display: flex !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    padding: 12px !important;
+    background: #F5EFFB !important;
+    border: 1px solid #E2D5EF !important;
+    border-radius: 20px !important;
+    box-shadow: 0 4px 14px rgba(80,50,110,.06) !important;
+}
+
+/* Remove dark wrapper surfaces */
+#text-entry,
+#text-entry > div,
+#text-entry .container,
+#text-entry .input-container,
+#text-entry .wrap {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Actual textbox */
+#text-entry textarea {
+    width: 100% !important;
+    min-height: 64px !important;
+    max-height: 130px !important;
+    box-sizing: border-box !important;
+    padding: 18px 20px !important;
+    background: #FFFFFF !important;
+    color: #302442 !important;
+    border: 1px solid #DCCAEF !important;
+    border-radius: 15px !important;
+    font-family: Manrope, sans-serif !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    resize: vertical !important;
+}
+
+#text-entry textarea::placeholder {
+    color: #92849F !important;
+    opacity: 1 !important;
+}
+
+#text-entry textarea:focus {
+    background: #FFFFFF !important;
+    border: 1.5px solid #9561C4 !important;
+    box-shadow: 0 0 0 3px rgba(149,97,196,.12) !important;
+    outline: none !important;
+}
+
+/* Responsive adjustments */
+@media (max-width: 800px) {
+    .gradio-container {
+        padding: 12px !important;
+    }
+
+    #sidebar {
+        min-width: 190px !important;
+    }
+
+    #center-panel {
+        padding: 14px !important;
+    }
+}
+
+
 
 /* SIDEBAR NAVIGATION BUTTONS */
 
@@ -1817,6 +1930,510 @@ footer {
 }
 
 
+/* CHAT INPUT — REMOVE DARK NAVY BACKGROUND */
+
+#text-entry,
+#text-entry > div,
+#text-entry .wrap,
+#text-entry .container,
+#text-entry [data-testid="textbox"] {
+    background: transparent !important;
+    color: #302442 !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Keep the actual textbox white and readable */
+#text-entry textarea {
+    background: #FFFFFF !important;
+    color: #302442 !important;
+    border: 1.5px solid #CDB5E3 !important;
+    border-radius: 16px !important;
+    padding: 17px 20px !important;
+    font-size: 16px !important;
+}
+
+/* Textbox label */
+#text-entry label {
+    background: transparent !important;
+    color: #49365F !important;
+}
+
+/* Sidebar and chat proportions */
+#dashboard-row {
+    display: flex !important;
+    width: 100% !important;
+    gap: 20px !important;
+}
+
+#sidebar {
+    flex: 0 0 20% !important;
+    width: 20% !important;
+    min-width: 190px !important;
+    max-width: 260px !important;
+}
+
+#center-panel {
+    flex: 1 1 80% !important;
+    width: 80% !important;
+    min-width: 0 !important;
+}
+
+
+/* ===================================
+   BOLSAATHI NEW PURPLE DASHBOARD
+   =================================== */
+
+.gradio-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 20px 2.5% !important;
+    background: linear-gradient(120deg, #F0E7FC, #E4EEFC, #F5EAFB) !important;
+}
+
+/* Main layout */
+#dashboard-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+    width: 100% !important;
+}
+
+/* Sidebar */
+#sidebar {
+    flex: 0 0 20% !important;
+    width: 20% !important;
+    min-width: 190px !important;
+    max-width: 270px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E5D6F6 !important;
+    border-radius: 22px !important;
+    padding: 22px 16px !important;
+    box-shadow: 0 8px 24px rgba(85, 49, 125, .07) !important;
+}
+
+/* Main chat panel */
+#center-panel {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E5D6F6 !important;
+    border-radius: 22px !important;
+    padding: 24px !important;
+    box-shadow: 0 8px 24px rgba(85, 49, 125, .07) !important;
+}
+
+/* Assistant headings */
+.panel-kicker {
+    color: #8950C8 !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+}
+
+.panel-title {
+    color: #302044 !important;
+    font-size: 27px !important;
+    font-weight: 800 !important;
+    margin: 8px 0 !important;
+}
+
+.panel-subtitle {
+    color: #80728F !important;
+    font-size: 15px !important;
+}
+
+/* Welcome card */
+#welcome-card {
+    min-height: 270px;
+    margin: 20px 0 14px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 22px;
+    border: 1px solid #E3D0FA;
+    background: linear-gradient(135deg, #F8F3FF, #F1F4FF);
+}
+
+.welcome-orb {
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #B98BEA, #8143C4);
+    color: white;
+    font-size: 43px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 22px rgba(137, 80, 200, .22);
+}
+
+.welcome-title {
+    color: #302044;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.welcome-subtitle {
+    color: #65547E;
+    font-size: 16px;
+    margin-top: 9px;
+}
+
+.welcome-languages {
+    color: #9873B7;
+    font-size: 12px;
+    margin-top: 17px;
+}
+
+/* Chat history */
+#chat-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E5D6F6 !important;
+    border-radius: 18px !important;
+}
+
+/* Message composer */
+#chat-composer {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    padding: 9px !important;
+    margin-top: 12px !important;
+    border: 1.5px solid #C9A5F1 !important;
+    border-radius: 22px !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 4px 15px rgba(137, 80, 200, .09) !important;
+}
+
+/* Text input */
+#text-entry {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#text-entry textarea {
+    min-height: 45px !important;
+    max-height: 65px !important;
+    padding: 10px 16px !important;
+    border: none !important;
+    border-radius: 15px !important;
+    background: #FFFFFF !important;
+    color: #302044 !important;
+    font-size: 15px !important;
+    box-shadow: none !important;
+}
+
+#text-entry textarea::placeholder {
+    color: #9689A6 !important;
+    opacity: 1 !important;
+}
+
+/* Microphone component - keep recording controls usable */
+#mic-input {
+    min-width: 90px !important;
+    max-width: 125px !important;
+    background: #F2E7FC !important;
+    border: 1px solid #DDC8F3 !important;
+    border-radius: 16px !important;
+    padding: 5px !important;
+}
+
+#mic-input button {
+    background: #E8D7FA !important;
+    color: #7137A8 !important;
+    border-radius: 12px !important;
+}
+
+/* Send button */
+#chat-composer button.primary,
+#chat-composer .primary-button {
+    min-height: 55px !important;
+    border-radius: 15px !important;
+    background: linear-gradient(120deg, #A45DE0, #7137B5) !important;
+    color: white !important;
+    font-weight: 800 !important;
+}
+
+/* Clear button */
+#center-panel button.secondary {
+    background: #F4ECFB !important;
+    color: #593A78 !important;
+    border: 1px solid #E4D5F1 !important;
+}
+
+/* Responsive layout */
+@media (max-width: 850px) {
+    #dashboard-row {
+        flex-wrap: wrap !important;
+    }
+
+    #sidebar {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: unset !important;
+    }
+
+    #center-panel {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .gradio-container {
+        padding: 10px !important;
+    }
+
+    #center-panel {
+        padding: 14px !important;
+    }
+
+    #chat-composer {
+        flex-wrap: wrap !important;
+    }
+
+    #mic-input {
+        min-width: 90px !important;
+    }
+}
+
+
+/* GREETING AND CHAT SHOULD LOOK LIKE ONE PANEL */
+
+#welcome-card {
+    display: none !important;
+}
+
+.welcome-heading {
+    background: transparent !important;
+    border: none !important;
+    padding: 18px 8px 12px !important;
+    margin: 8px 0 !important;
+}
+
+.welcome-title {
+    color: #302044 !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+}
+
+.welcome-subtitle {
+    color: #80728F !important;
+    font-size: 14px !important;
+    margin-top: 7px !important;
+}
+
+.welcome-languages {
+    color: #9873B7 !important;
+    font-size: 12px !important;
+    margin-top: 10px !important;
+}
+
+/* CHAT HISTORY: NO SECOND OUTER CARD */
+
+#chat-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+
+/* CHAT COMPOSER — LIGHT PURPLE AND WHITE */
+
+#chat-composer {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-top: 12px !important;
+    padding: 10px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #C9A5F1 !important;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 15px rgba(137, 80, 200, .08) !important;
+}
+
+
+/* =====================================
+   FINAL FIX: CHAT INPUT AND MICROPHONE
+   ===================================== */
+
+/* Composer: two columns with 70/30 proportions */
+#chat-composer {
+    display: grid !important;
+    grid-template-columns: minmax(0, 7fr) minmax(145px, 3fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+    padding: 10px !important;
+    margin-top: 14px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #D8C1EF !important;
+    border-radius: 18px !important;
+    box-shadow: 0 4px 15px rgba(100, 60, 140, .07) !important;
+}
+
+/* Remove Gradio's dark wrapper backgrounds */
+#chat-composer > div,
+#text-entry,
+#text-entry > div,
+#text-entry .container,
+#text-entry .wrap,
+#text-entry .input-container,
+#text-entry [data-testid="textbox"] {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: none !important;
+    min-width: 0 !important;
+}
+
+/* Make the writing area fill its entire column */
+#text-entry {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+#text-entry textarea {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 68px !important;
+    padding: 17px 20px !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #302044 !important;
+    border: 1px solid #E5D6F3 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+    resize: vertical !important;
+}
+
+#text-entry textarea::placeholder {
+    color: #9588A3 !important;
+    opacity: 1 !important;
+}
+
+/* Remove dark background on focus too */
+#text-entry textarea:focus,
+#text-entry textarea:active {
+    background: #FFFFFF !important;
+    color: #302044 !important;
+    border-color: #A875D1 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(137, 80, 200, .10) !important;
+}
+
+/* Microphone occupies approximately 30% */
+#mic-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    background: #F3EAFB !important;
+    border: 1px solid #DCC8F0 !important;
+    border-radius: 15px !important;
+    padding: 9px !important;
+    box-shadow: none !important;
+}
+
+#mic-input > div,
+#mic-input .wrap {
+    background: #F3EAFB !important;
+    border-radius: 12px !important;
+}
+
+#mic-input button {
+    background: #E8D7FA !important;
+    color: #7137A8 !important;
+    border: 1px solid #D7C3E9 !important;
+    border-radius: 12px !important;
+}
+
+/* Send and Clear remain on one line */
+#chat-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+#chat-actions > div {
+    flex: 1 1 50% !important;
+    min-width: 0 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 550px) {
+    #chat-composer {
+        grid-template-columns: minmax(0, 65fr) minmax(100px, 35fr) !important;
+        gap: 6px !important;
+        padding: 6px !important;
+    }
+
+    #text-entry textarea {
+        padding: 12px !important;
+        font-size: 13px !important;
+    }
+}
+
+
+/* SECOND ROW: SEND AND CLEAR */
+
+#chat-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 12px !important;
+    width: 100% !important;
+    margin-top: 10px !important;
+}
+
+#chat-actions button {
+    flex: 1 1 50% !important;
+    min-height: 48px !important;
+    border-radius: 14px !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+    #chat-composer {
+        gap: 5px !important;
+        padding: 6px !important;
+    }
+
+    #mic-input {
+        flex-basis: 90px !important;
+        min-width: 85px !important;
+    }
+
+    .welcome-title {
+        font-size: 19px !important;
+    }
+}
+
+
+
+
+
 """
 
 
@@ -1851,9 +2468,12 @@ with gr.Blocks(
     </div>
     """)
 
+    
     with gr.Row(elem_id="dashboard-row"):
-        
-        with gr.Column(scale=2, min_width=165, elem_id="sidebar"):
+
+        # LEFT SIDEBAR
+        with gr.Column(scale=2, min_width=190, elem_id="sidebar"):
+
             gr.Markdown("### ✦ BolSaathi AI")
             gr.Markdown("**APPOINTMENT MANAGEMENT**")
 
@@ -1876,63 +2496,90 @@ with gr.Blocks(
                 "⌕  Explore Services",
                 variant="secondary"
             )
-           
+
             gr.Markdown("---")
+
             gr.Markdown(
                 "Your multilingual appointment assistant. "
                 "Book and manage appointments easily."
             )
 
             gr.Markdown("---")
-            gr.Markdown("<div class='side-note'>✦ &nbsp; Made to make everyday tasks simpler.</div>")
 
-        with gr.Column(scale=6, min_width=340, elem_id="center-panel"):
+            gr.Markdown(
+                "<div class='side-note'>✦ &nbsp; Made to make everyday tasks simpler.</div>"
+            )
+
+        # MAIN CHAT AREA
+        with gr.Column(scale=10, min_width=0, elem_id="center-panel"):
+
             gr.HTML("""
-              <div class="panel-kicker">YOUR ASSISTANT</div>
-              <div class="panel-title">Let’s talk, naturally.</div>
-              <div class="panel-subtitle">Ask a question, start a booking, or pick a shortcut to get started.</div>
+                <div class="panel-kicker">YOUR ASSISTANT</div>
+                <div class="panel-title">Let's talk, naturally.</div>
+                <div class="panel-subtitle">
+                    Ready to begin? Ask a question or start a booking.
+                </div>
             """)
+
+            
+
+            # CHAT HISTORY
             chatbot = gr.Chatbot(
-                label="Conversation",
-                height=340,
+                label=None,
+                height=480,
                 elem_id="chat-panel",
                 show_label=False
             )
-            text_input = gr.Textbox(
-                label="",
-                placeholder="Ask anything… e.g. Mujhe kal haircut book karna hai",
-                lines=2,
-                elem_id="text-entry"
-            )
-            with gr.Row():
-                send_button = gr.Button("➤  Send message", variant="primary", elem_classes=["primary-button"])
-                clear_button = gr.Button("⌫  Clear", variant="secondary")
 
-        with gr.Column(scale=4, min_width=280, elem_id="voice-panel"):
-            gr.HTML("""
-              <div class="panel-kicker">VOICE CHAT</div>
-              <div class="panel-title">Speak freely.</div>
-              <div class="panel-subtitle">Your voice is the easiest way to get started.</div>
-              <div id="orb-wrap"><div id="orb"></div></div>
-              <div class="voice-caption">Your voice, understood.</div>
-              <div class="voice-help">Record your message anytime. BolSaathi will listen, understand and reply.</div>
-            """)
-            audio_input = gr.Audio(
-                sources=["microphone"],
-                type="filepath",
-                label=None,
-                show_label=False,
-                elem_id="mic-input"
-            )
-            gr.HTML("<div id='voice-status'>● &nbsp; Ready when you are</div>")
+            # FIRST ROW: TEXT INPUT + MICROPHONE
+            with gr.Row(elem_id="chat-composer"):
+
+                text_input = gr.Textbox(
+                    label=None,
+                    placeholder="Ask anything... e.g. Mujhe kal haircut book karna hai",
+                    lines=1,
+                    max_lines=3,
+                    scale=10,
+                    show_label=False,
+                    elem_id="text-entry"
+                )
+
+                audio_input = gr.Audio(
+                    sources=["microphone"],
+                    type="filepath",
+                    label=None,
+                    show_label=False,
+                    scale=2,
+                    elem_id="mic-input"
+                )
+
+            # SECOND ROW: SEND + CLEAR
+            with gr.Row(elem_id="chat-actions"):
+
+                send_button = gr.Button(
+                    "➤ Send message",
+                    variant="primary",
+                    scale=1,
+                    elem_classes=["primary-button"]
+                )
+
+                clear_button = gr.Button(
+                    "⌫ Clear",
+                    variant="secondary",
+                    scale=1
+                )
+
             transcript_output = gr.Textbox(
                 visible=False,
                 elem_id="transcript-box"
             )
+
             audio_output = gr.Audio(
-                label="BolSaathi Reply", autoplay=True, elem_id="reply-audio"
+                label="BolSaathi Reply",
+                autoplay=True,
+                elem_id="reply-audio"
             )
-            gr.HTML("<div id='voice-tip'>Supports Hindi · English · Hinglish<br>Stop recording to send your message.</div>")
+
 
     audio_input.stop_recording(
         fn=voice_assistant,
