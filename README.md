@@ -169,6 +169,8 @@ Open the local Gradio URL displayed in your terminal to use BolSaathi AI.
 ![Services](Screenshots/05-services.png)
 
 
+
+
 ## 🎥 Project Demonstration
 
 Demo video:https://drive.google.com/file/d/1jv5k3t7iN_v190DRF4XzOz6YMjvSXqZ5/view?usp=drivesdk
